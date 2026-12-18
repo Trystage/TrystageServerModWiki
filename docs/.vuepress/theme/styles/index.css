@@ -734,8 +734,8 @@ html[data-theme='dark'] .theme-toggle__light {
 
 .hero-title__block {
   display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
+  width: 0.25em;
+  height: 0.25em;
   margin-bottom: 0.05em;
   background: var(--accent);
   flex: none;
