@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute } from 'vuepress/client'
+import { RouteLink, useRoute } from 'vuepress/client'
 import { wikiIndex } from '../data'
 import { SECTIONS, getSectionKey, isSamePath } from '../site'
 
@@ -15,6 +15,7 @@ const route = useRoute()
 const entry = computed(() =>
   wikiIndex.entries.find((item) => isSamePath(item.path, route.path)),
 )
+const isHome = computed(() => getSectionKey(route.path) === 'home')
 const section = computed(() => {
   const key = getSectionKey(route.path)
   return key === 'home' ? null : SECTIONS[key]
@@ -60,7 +61,11 @@ function scrollToTop(): void {
 
       <div v-else class="aside-block aside-block--empty">
         <p class="aside-label">本页目录 <span>/ CONTENTS</span></p>
-        <p class="aside-empty">当前页面没有分节标题。</p>
+        <p v-if="isHome" class="aside-empty">
+          首页是站点总览，各服务器章节的完整目录可从左侧目录或
+          <RouteLink to="/Modding/">模组服务器</RouteLink>、<RouteLink to="/TSMP/">TSMP</RouteLink>、<RouteLink to="/2B2T/">2B2T</RouteLink> 进入。
+        </p>
+        <p v-else class="aside-empty">当前页面没有分节标题。</p>
       </div>
 
       <div class="aside-block">

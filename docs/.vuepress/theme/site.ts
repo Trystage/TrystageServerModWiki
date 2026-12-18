@@ -95,6 +95,23 @@ export interface SidebarGroup {
   items: SidebarLink[]
 }
 
+const HOME_SIDEBAR: SidebarGroup[] = [
+  {
+    text: '站点目录',
+    en: 'INDEX',
+    items: [{ text: '服务器百科（首页）', en: 'Home', link: '/' }],
+  },
+  {
+    text: '服务器章节',
+    en: 'SERVERS',
+    items: SECTION_LIST.map((section) => ({
+      text: section.label,
+      en: section.code,
+      link: section.href,
+    })),
+  },
+]
+
 export const SIDEBARS: Record<string, SidebarGroup[]> = {
   '/Modding/': [
     {
@@ -191,11 +208,22 @@ export function getSectionByPath(path: string): SectionInfo | null {
   return key === 'home' ? null : SECTIONS[key]
 }
 
+/**
+ * Sidebar directory for a route. Home uses the site-wide directory; any page
+ * outside the three sections (e.g. the 404 page) falls back to it as well.
+ */
+/** The section whose directory the sidebar shows for a route; `null` on the
+ *  home directory (and anywhere outside the three sections). */
+export function getSidebarSection(path: string): SectionInfo | null {
+  const key = getSectionKey(path)
+  return key === 'home' ? null : SECTIONS[key]
+}
+
 export function getSidebarGroups(path: string): SidebarGroup[] {
   if (path.startsWith('/2B2T/')) return SIDEBARS['/2B2T/']
   if (path.startsWith('/Modding/')) return SIDEBARS['/Modding/']
   if (path.startsWith('/TSMP/')) return SIDEBARS['/TSMP/']
-  return []
+  return HOME_SIDEBAR
 }
 
 export function flattenSidebarLinks(groups: SidebarGroup[]): SidebarLink[] {

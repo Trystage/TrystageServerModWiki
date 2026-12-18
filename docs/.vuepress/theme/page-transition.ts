@@ -8,20 +8,20 @@ import { resolveRoute } from 'vuepress/client'
  * underneath and is blurred (backdrop blur) while a navigation loads.
  *
  * - In-page navigation (link click / search / back & forward):
- *     the current page is blurred, its target route is preloaded (at least
- *     200 ms), then another 200 ms are waited after the preload finished,
- *     then the blur is removed and the new page is revealed.
+ *     the current page is blurred, its target route is preloaded, then the
+ *     new page's images are preloaded, then the blur is removed and the new
+ *     page is revealed.
  * - Direct visit (first load):
  *     no fade-in / fade-out of a whole-screen sheet: just the bottom
- *     progress bar while the page is preloaded, then a 200 ms wait.
+ *     progress bar while the page is preloaded.
  */
 
 /** Duration of the blur fading in / out. */
 const BLUR_FADE_MS = 300
-/** The route preload is stretched to at least this long. */
-const MIN_PRELOAD_MS = 200
-/** After the preload has finished, wait this long before revealing. */
-const WAIT_AFTER_PRELOAD_MS = 200
+/** The route preload is stretched to at least this long (0 = no minimum). */
+const MIN_PRELOAD_MS = 0
+/** After the preload has finished, wait this long before revealing (0 = none). */
+const WAIT_AFTER_PRELOAD_MS = 0
 
 interface RouterLike {
   beforeEach(guard: (to: RouteLike, from: RouteLike) => unknown): void
@@ -79,34 +79,65 @@ async function preloadRoute(fullPath: string): Promise<void> {
   }
 }
 
-/** Preloads a directly visited page: its own JS chunk, the web fonts and
- *  the images that are already in the document. */
-async function preloadDirectLoad(): Promise<void> {
-  try {
-    const { pathname, search, hash } = window.location
-    await Promise.allSettled([resolveRoute(pathname + search + hash).loader(), document.fonts?.ready])
-  } catch {
-    // Never let a failed preload keep the bar on screen.
-  }
-
-  // Images decode asynchronously even after `load`; wait for them too, but
-  // not forever: one slow image must not block the reveal.
-  await Promise.allSettled(
-    Array.from(document.images).map((image) => {
-      const decode =
-        typeof image.decode === 'function' ? image.decode().catch(() => undefined) : Promise.resolve()
-      const loaded = new Promise<void>((resolve) => {
-        const done = (): void => resolve()
-        image.addEventListener('load', done, { once: true })
-        image.addEventListener('error', done, { once: true })
-        // An image that is already decoded will never fire `load` again.
-        if (image.complete && image.naturalWidth > 0) done()
-      })
-      return Promise.race([Promise.allSettled([loaded, decode]), delay(1500)])
-    }),
-  )
+/** Resolves once the image has finished loading and decoding. Broken images
+ *  resolve too — they must not keep the page hidden. There is no timeout:
+ *  every image of the page has to be ready before the page is shown. */
+function loadImage(image: HTMLImageElement): Promise<void> {
+  const decode = (): Promise<void> =>
+    typeof image.decode === 'function' ? image.decode().catch(() => undefined) : Promise.resolve()
+  const loaded = new Promise<void>((resolve) => {
+    const done = (): void => {
+      image.removeEventListener('load', done)
+      image.removeEventListener('error', done)
+      resolve()
+    }
+    if (image.complete) {
+      // A decoded image will never fire `load` again; a srcset image that is
+      // still downloading can already report `complete`, so wait for the
+      // event in that case.
+      if (image.naturalWidth > 0) {
+        done()
+        return
+      }
+      image.addEventListener('load', done)
+      image.addEventListener('error', done)
+      // Let the browser settle whether a pending image is really broken.
+      window.setTimeout(done, 1500)
+      return
+    }
+    image.addEventListener('load', done)
+    image.addEventListener('error', done)
+  })
+  return loaded.then(decode)
 }
 
+/** URLs of the CSS background images currently rendered on the page. */
+function backgroundImageUrls(): string[] {
+  const urls: string[] = []
+  for (const element of Array.from(document.querySelectorAll<HTMLElement>('*'))) {
+    const background = getComputedStyle(element).backgroundImage
+    if (!background || background === 'none') continue
+    for (const match of background.matchAll(/url\((["']?)(.*?)\1\)/g)) {
+      const url = new URL(match[2], window.location.href).href
+      if (/^https?:/.test(url)) urls.push(url)
+    }
+  }
+  return urls
+}
+
+/** Preloads every image of the page currently in the DOM — `<img>` elements
+ *  and CSS background images — and resolves when all of them are loaded and
+ *  decoded. */
+async function preloadPageImages(): Promise<void> {
+  const images: HTMLImageElement[] = Array.from(document.images)
+  for (const url of backgroundImageUrls()) {
+    const image = new Image()
+    image.decoding = 'async'
+    image.src = url
+    images.push(image)
+  }
+  await Promise.allSettled(images.map(loadImage))
+}
 let runId = 0
 let progressTimer = 0
 let resetTimer = 0
@@ -188,7 +219,7 @@ function revealPage(): void {
 /**
  * Direct visit: the page starts hidden (`#app` at opacity 0, set by the page
  * template) with only the boot bar painted from the first frame. Preload the
- * page, wait 200 ms after the preload has finished, then fade the page in
+ * page, then fade the page in
  * and hide the bar.
  *
  * Called from the layout's `onMounted`, i.e. once the app has actually
@@ -225,12 +256,24 @@ export function startDirectVisit(): void {
   }, 90)
 
   void (async () => {
+    // Preload everything the page needs: its JS chunk, web fonts, and every
+    // image on the page (broken images do not block, but nothing is revealed
+    // before all real images have loaded and decoded).
     const preloadStart = performance.now()
-    await preloadDirectLoad()
+    try {
+      const { pathname, search, hash } = window.location
+      await Promise.allSettled([
+        resolveRoute(pathname + search + hash).loader(),
+        document.fonts?.ready,
+        preloadPageImages(),
+      ])
+    } catch {
+      // Never let a failed preload keep the boot bar on screen.
+    }
 
-    // Preload for at least 0.5 s.
+    // Minimum preload time (0 = no extra wait).
     const preloadElapsed = performance.now() - preloadStart
-    if (preloadElapsed < MIN_PRELOAD_MS) {
+    if (MIN_PRELOAD_MS > 0 && preloadElapsed < MIN_PRELOAD_MS) {
       await delay(MIN_PRELOAD_MS - preloadElapsed)
     }
 
@@ -238,8 +281,8 @@ export function startDirectVisit(): void {
     progress = 85
     syncFill(progress)
 
-    // Preload first, then wait 0.5 s.
-    await delay(WAIT_AFTER_PRELOAD_MS)
+    // Preload first, then the post-preload wait (0 = no extra wait).
+    if (WAIT_AFTER_PRELOAD_MS > 0) await delay(WAIT_AFTER_PRELOAD_MS)
 
     progress = 100
     syncFill(progress)
@@ -331,25 +374,19 @@ export function setupPageTransition(router: RouterLike): void {
 
     creepProgress()
 
+    // Preload the target page's chunk and let the router render it; the
+    // new page's images are then waited for in `afterEach` before revealing.
     const preloadStart = performance.now()
     await preloadRoute(to.fullPath)
     if (currentRun !== runId) return false
 
-    // Preload for at least 0.5 s.
+    // Minimum preload time (0 = no extra wait).
     const preloadElapsed = performance.now() - preloadStart
-    if (preloadElapsed < MIN_PRELOAD_MS) {
+    if (MIN_PRELOAD_MS > 0 && preloadElapsed < MIN_PRELOAD_MS) {
       await delay(MIN_PRELOAD_MS - preloadElapsed)
       if (currentRun !== runId) return false
     }
 
-    stopTimers()
-    pageTransition.progress = 85
-
-    // Preload has finished: wait another 0.5 s before revealing.
-    await delay(WAIT_AFTER_PRELOAD_MS)
-    if (currentRun !== runId) return false
-
-    pageTransition.progress = 100
     return true
   })
 
@@ -365,14 +402,30 @@ export function setupPageTransition(router: RouterLike): void {
     }
 
     const currentRun = runId
-    // Let the new page render while blurred, then remove the blur and hide
-    // the bar.
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
+    const finishNavigation = (): void => {
+      if (currentRun !== runId) return
+      // Wait until every image of the new page has loaded and decoded — this
+      // is part of the preload — keep the minimum preload time (0 = none),
+      // fill the bar, wait the post-preload delay (0 = none), and only then
+      // reveal the page.
+      const preloadStart = performance.now()
+      void preloadPageImages().then(async () => {
+        if (currentRun !== runId) return
+        const elapsed = performance.now() - preloadStart
+        if (MIN_PRELOAD_MS > 0 && elapsed < MIN_PRELOAD_MS) {
+          await delay(MIN_PRELOAD_MS - elapsed)
+          if (currentRun !== runId) return
+        }
+        stopTimers()
+        pageTransition.progress = 100
+        if (WAIT_AFTER_PRELOAD_MS > 0) await delay(WAIT_AFTER_PRELOAD_MS)
         if (currentRun !== runId) return
         revealPage()
       })
-    })
+    }
+    // Let the new page render underneath the still-opaque state, then wait
+    // for its images before revealing it.
+    window.requestAnimationFrame(() => window.requestAnimationFrame(finishNavigation))
   })
 
   router.onError(() => {

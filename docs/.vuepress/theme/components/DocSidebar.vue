@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed, watch, ref } from 'vue'
 import { RouteLink, useRoute } from 'vuepress/client'
-import { getSectionByPath, getSidebarGroups, isSamePath } from '../site'
+import { getSidebarGroups, getSidebarSection, isSamePath } from '../site'
 import type { SidebarGroup, SidebarLink } from '../site'
-import { openSearch } from '../ui'
 
 const props = defineProps<{
   mobile?: boolean
@@ -15,7 +14,7 @@ const emit = defineEmits<{
 
 const route = useRoute()
 const groups = computed<SidebarGroup[]>(() => getSidebarGroups(route.path))
-const section = computed(() => getSectionByPath(route.path))
+const section = computed(() => getSidebarSection(route.path))
 
 const collapsed = ref<Record<string, boolean>>({})
 
@@ -23,8 +22,11 @@ function groupKey(group: SidebarGroup, item: SidebarLink): string {
   return `${group.text}::${item.text}`
 }
 
+/** Nested lists are open by default, except on the home directory where
+ *  every server starts collapsed so the tree stays compact. */
 function isOpen(group: SidebarGroup, item: SidebarLink): boolean {
-  return !collapsed.value[groupKey(group, item)]
+  const value = collapsed.value[groupKey(group, item)]
+  return value === undefined ? section.value !== null : !value
 }
 
 function toggle(group: SidebarGroup, item: SidebarLink): void {
@@ -57,10 +59,6 @@ watch(
 function onNavigate(): void {
   emit('navigate')
 }
-
-function onSearch(): void {
-  openSearch()
-}
 </script>
 
 <template>
@@ -84,7 +82,7 @@ function onSearch(): void {
 
         <ul class="sidebar-list">
           <li v-for="item in group.items" :key="item.text">
-            <template v-if="item.items">
+            <template v-if="item.items && !item.link">
               <button
                 type="button"
                 class="sidebar-toggle"
@@ -116,31 +114,39 @@ function onSearch(): void {
               </ul>
             </template>
 
-            <RouteLink
-              v-else-if="item.link"
-              :to="item.link"
-              class="sidebar-link"
-              :class="{ 'is-active': isActive(item.link) }"
-              @click="onNavigate"
-            >
-              <span class="sidebar-link__text">{{ item.text }}</span>
-              <span v-if="item.en" class="sidebar-link__en">{{ item.en }}</span>
-              <span v-if="item.badge" class="sidebar-link__badge">{{ item.badge }}</span>
-            </RouteLink>
+            <template v-else-if="item.link">
+              <RouteLink
+                :to="item.link"
+                class="sidebar-link"
+                :class="{ 'is-active': isActive(item.link) }"
+                @click="onNavigate"
+              >
+                <span class="sidebar-link__text">{{ item.text }}</span>
+                <span v-if="item.en" class="sidebar-link__en">{{ item.en }}</span>
+                <span v-if="item.badge" class="sidebar-link__badge">{{ item.badge }}</span>
+              </RouteLink>
+
+              <ul v-if="item.items" class="sidebar-sublist">
+                <li v-for="child in item.items" :key="child.link || child.text">
+                  <RouteLink
+                    v-if="child.link"
+                    :to="child.link"
+                    class="sidebar-link sidebar-link--sub"
+                    :class="{ 'is-active': isActive(child.link) }"
+                    @click="onNavigate"
+                  >
+                    <span v-if="child.badge" class="sidebar-link__num">{{ child.badge }}</span>
+                    <span class="sidebar-link__text">{{ child.text }}</span>
+                  </RouteLink>
+                </li>
+              </ul>
+            </template>
           </li>
         </ul>
       </div>
     </nav>
 
     <div class="sidebar-foot">
-      <button type="button" class="sidebar-search-btn" @click="onSearch">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="8.6" cy="8.6" r="5.3" />
-          <path d="m12.7 12.7 4 4" stroke-linecap="square" />
-        </svg>
-        <span>搜索文档</span>
-        <kbd>Ctrl K</kbd>
-      </button>
       <RouteLink to="/" class="sidebar-home-link" @click="onNavigate">
         <span aria-hidden="true">←</span> 返回首页
       </RouteLink>

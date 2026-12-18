@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, watch } from 'vue'
-import { RouteLink, useRoute } from 'vuepress/client'
+import { useRoute } from 'vuepress/client'
 import BrandMark from './BrandMark.vue'
 import ThemeToggle from './ThemeToggle.vue'
-import { NAV_LINKS } from '../site'
 import { useUi } from '../ui'
 
 const props = defineProps<{
@@ -11,39 +10,25 @@ const props = defineProps<{
 }>()
 
 const route = useRoute()
-const { searchOpen, navOpen, openSearch, toggleNav, closeSearch, closeNav } = useUi()
+const { navOpen, toggleNav, closeNav } = useUi()
 
-function isSectionActive(href: string): boolean {
-  return route.path.toLowerCase().startsWith(href.toLowerCase())
-}
-
-function onKeydown(event: KeyboardEvent): void {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault()
-    openSearch()
-    return
-  }
-  if (event.key === 'Escape') {
-    closeSearch()
-    closeNav()
-  }
-}
-
+// The mobile menu closes whenever the route changes.
 watch(
   () => route.path,
-  () => {
-    closeSearch()
-    closeNav()
-  },
+  () => closeNav(),
 )
 
-watch([searchOpen, navOpen], ([searching, navigating]) => {
-  if (typeof document === 'undefined') return
-  document.body.classList.toggle('is-locked', searching || navigating)
-})
+function onKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') closeNav()
+}
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  document.body.classList.toggle('is-locked', navOpen.value)
+})
+
+watch(navOpen, (open) => {
+  if (typeof document !== 'undefined') document.body.classList.toggle('is-locked', open)
 })
 
 onBeforeUnmount(() => {
@@ -56,37 +41,7 @@ onBeforeUnmount(() => {
   <header class="site-header">
     <div class="site-header__inner">
       <BrandMark />
-
-      <nav class="primary-nav" aria-label="服务器导航">
-        <RouteLink
-          v-for="link in NAV_LINKS"
-          :key="link.href"
-          :to="link.href"
-          class="primary-nav__link"
-          :class="{ 'is-active': isSectionActive(link.href) }"
-        >
-          <span class="primary-nav__idx">{{ link.index }}</span>
-          <span class="primary-nav__label">{{ link.label }}</span>
-        </RouteLink>
-      </nav>
-
       <div class="site-header__actions">
-        <button type="button" class="search-trigger" aria-label="搜索文档" @click="openSearch">
-          <svg class="search-trigger__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="8.6" cy="8.6" r="5.3" />
-            <path d="m12.7 12.7 4 4" stroke-linecap="square" />
-          </svg>
-          <span class="search-trigger__label">搜索</span>
-          <kbd class="search-trigger__kbd">Ctrl K</kbd>
-        </button>
-
-        <button type="button" class="header-icon-btn header-search-btn" aria-label="搜索文档" @click="openSearch">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="8.6" cy="8.6" r="5.3" />
-            <path d="m12.7 12.7 4 4" stroke-linecap="square" />
-          </svg>
-        </button>
-
         <ThemeToggle />
 
         <button

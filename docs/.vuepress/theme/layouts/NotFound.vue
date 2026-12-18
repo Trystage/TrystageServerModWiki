@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import SearchModal from '../components/SearchModal.vue'
-import MobileDrawer from '../components/MobileDrawer.vue'
 import PageProgress from '../components/PageProgress.vue'
 </script>
 
@@ -31,8 +29,6 @@ import PageProgress from '../components/PageProgress.vue'
     </main>
 
     <SiteFooter />
-    <SearchModal />
-    <MobileDrawer />
     <PageProgress />
   </div>
 </template>

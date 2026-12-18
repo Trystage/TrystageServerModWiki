@@ -410,9 +410,9 @@ mark {
 }
 
 .site-header__inner {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: clamp(16px, 2.4vw, 40px);
   max-width: var(--page-max);
   height: var(--header-h);
@@ -664,164 +664,15 @@ html[data-theme='dark'] .theme-toggle__light {
 }
 
 /* ==========================================================================
-   Home: wiki selector
-   ========================================================================== */
-.wiki-choice {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
-  padding-block: clamp(48px, 9vh, 120px);
-  background: var(--bg);
-}
-
-.wiki-choice__main {
-  width: 100%;
-}
-
-.wiki-choice__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: clamp(24px, 4vh, 44px);
-}
-
-.wiki-choice__mark {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-  flex: none;
-}
-
-.wiki-choice__title {
-  margin: 0;
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.wiki-choice__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
-}
-
-.choice-card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-  min-height: clamp(220px, 28vh, 300px);
-  padding: clamp(18px, 2vw, 28px);
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  color: var(--ink);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-
-.choice-card:hover {
-  border-color: var(--line-strong);
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 var(--accent-muted);
-}
-
-.choice-card__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.choice-card__index {
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  font-weight: 850;
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  color: var(--accent-text);
-  font-variant-numeric: tabular-nums;
-}
-
-.choice-card__code {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--ink-2);
-}
-
-.choice-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
-.choice-card__name {
-  display: block;
-  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.choice-card__desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--ink-2);
-}
-
-.choice-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
-.choice-card__count {
-  font-family: var(--font-mono);
-  font-size: 0.71875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
-}
-
-.choice-card__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--ink);
-  transition: color 0.18s var(--ease), gap 0.18s var(--ease);
-}
-
-.choice-card:hover .choice-card__go {
-  color: var(--accent-text);
-  gap: 12px;
-}
-
-.choice-card__arrow {
-  font-size: 0.875rem;
-}
-
-/* ==========================================================================
    Doc layout
    ========================================================================== */
 .doc-layout {
   background: var(--bg);
 }
 
+/* Three columns: directory tree on the left, document in the middle, in-page
+   contents on the right. The outer two columns are hidden on narrower screens
+   (the directory is then reachable from the header menu). */
 .doc-layout__inner {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--aside-w);
@@ -849,13 +700,36 @@ html[data-theme='dark'] .theme-toggle__light {
   padding-left: 28px;
 }
 
+/* Home page: the directory stays, the in-page contents column is empty, so
+   the article gets the space back. */
+.site--home .doc-layout__inner {
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-areas: 'sidebar main';
+}
+
+.site--home .doc-layout__main {
+  background-image: none;
+  padding-inline: clamp(24px, 3.4vw, 56px) 0;
+}
+
+.site--home .doc-aside {
+  display: none;
+}
+
 /* Sidebar ------------------------------------------------------------------- */
 .doc-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  width: var(--sidebar-w);
+  gap: 22px;
+  width: 100%;
+  align-self: start;
+  position: sticky;
+  top: var(--header-h);
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 32px 24px 32px 0;
+  scrollbar-width: thin;
 }
 
 .sidebar-head {
@@ -3397,6 +3271,11 @@ html.is-page-loading .site {
     display: none;
   }
 
+  .doc-layout__main {
+    background-image: none;
+    padding-right: 0;
+  }
+
   .recipe-grid,
   .item-dir-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3409,33 +3288,36 @@ html.is-page-loading .site {
   }
 
   .site-header__inner {
-    grid-template-columns: 1fr auto;
+    justify-content: space-between;
   }
 
-  .header-icon-btn {
-    display: inline-flex;
-  }
-
-  .search-trigger {
-    display: none;
-  }
-
-  .wiki-choice__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 900px) {
-  .doc-layout__inner {
-    display: block;
-    padding-inline: 0;
+  /* No room for the directory column: it moves into the header menu. The
+     `.site--home` selector keeps this single-column rule ahead of the home
+     page's two-column rule (which has the same specificity and comes earlier). */
+  .doc-layout__inner,
+  .site--home .doc-layout__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'main';
   }
 
   .doc-layout__sidebar {
     display: none;
   }
 
-  .doc-layout__main {
+  .doc-layout__main,
+  .site--home .doc-layout__main {
+    padding-inline: clamp(20px, 4vw, 40px);
+    background-image: none;
+  }
+
+  .header-icon-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .doc-layout__main,
+  .site--home .doc-layout__main {
     padding-inline: var(--page-gutter);
     padding-top: 32px;
   }

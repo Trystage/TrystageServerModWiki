@@ -6,10 +6,8 @@ import SiteFooter from '../components/SiteFooter.vue'
 import DocSidebar from '../components/DocSidebar.vue'
 import DocAside from '../components/DocAside.vue'
 import ItemAside from '../components/ItemAside.vue'
-import DocArticle from '../components/DocArticle.vue'
 import ItemArticle from '../components/ItemArticle.vue'
-import HomePage from '../components/HomePage.vue'
-import SearchModal from '../components/SearchModal.vue'
+import DocArticle from '../components/DocArticle.vue'
 import MobileDrawer from '../components/MobileDrawer.vue'
 import ImageLightbox from '../components/ImageLightbox.vue'
 import PageProgress from '../components/PageProgress.vue'
@@ -30,7 +28,6 @@ const readingTime = computed(() => entry.value?.readingTime ?? 1)
 const headings = ref<Array<{ id: string; text: string; level: number }>>([])
 const activeHeading = ref('')
 const progress = ref(0)
-
 let frame = 0
 
 function collectHeadings(): void {
@@ -117,9 +114,7 @@ watch(
     <SiteHeader :progress="progress" />
 
     <main id="doc-content" class="site-main">
-      <HomePage v-if="isHome" />
-
-      <div v-else class="doc-layout">
+      <div class="doc-layout">
         <div class="doc-layout__inner">
           <DocSidebar class="doc-layout__sidebar" />
 
@@ -144,7 +139,6 @@ watch(
 
     <SiteFooter />
 
-    <SearchModal />
     <MobileDrawer />
     <ImageLightbox />
     <PageProgress />
