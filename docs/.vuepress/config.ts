@@ -43,7 +43,7 @@ export default defineUserConfig({
     ],
     [
       'meta',
-      { name: 'theme-color', content: '#07111b', media: '(prefers-color-scheme: dark)' },
+      { name: 'theme-color', content: '#000000', media: '(prefers-color-scheme: dark)' },
     ],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
   ],
