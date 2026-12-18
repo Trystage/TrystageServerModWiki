@@ -7,8 +7,9 @@ description: 起床战争全部地图一览，以及各模式的地图列表。
 - [经典模式](./classic.html) — 43 张地图
 - [双人模式](./doubles.html) — 6 张地图
 - [4v4v4v4 模式](./4v4v4v4.html) — 44 张地图
-- [疾速模式](./rush.html) — 9 张地图（已废弃）
 - [Trystage 原创地图](./trystage.html) — Starry Craft（双人模式）
+
+> 疾速模式（9 张地图）已废弃，已移至 [已废弃内容](../deprecated/) 目录。
 
 ## 地图信息说明
 

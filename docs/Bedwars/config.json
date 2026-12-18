@@ -33,7 +33,6 @@
             { "text": "经典模式", "link": "/Bedwars/maps/classic.html", "badge": "43" },
             { "text": "双人模式", "link": "/Bedwars/maps/doubles.html", "badge": "06" },
             { "text": "4v4v4v4 模式", "link": "/Bedwars/maps/4v4v4v4.html", "badge": "44" },
-            { "text": "疾速模式（已废弃）", "link": "/Bedwars/maps/rush.html", "badge": "09" },
             { "text": "Trystage 原创地图", "link": "/Bedwars/maps/trystage.html", "badge": "01" }
           ]
         },
@@ -51,6 +50,15 @@
           "items": [
             { "text": "团队升级", "link": "/Bedwars/upgrades/" },
             { "text": "陷阱", "link": "/Bedwars/upgrades/traps.html" }
+          ]
+        },
+        {
+          "text": "已废弃",
+          "en": "DEPRECATED",
+          "collapsible": true,
+          "items": [
+            { "text": "已废弃内容", "link": "/Bedwars/deprecated/" },
+            { "text": "疾速模式", "link": "/Bedwars/deprecated/rush.html", "badge": "09" }
           ]
         }
       ]
