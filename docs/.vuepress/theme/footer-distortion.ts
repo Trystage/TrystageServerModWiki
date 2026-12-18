@@ -18,8 +18,10 @@ export interface FooterDistortionOptions {
   strength?: number
   /** How much displacement each cell keeps per frame (0..0.995). */
   relaxation?: number
-  /** Strength of the idle drift when the pointer is away. */
+  /** Strength of the idle drift when the pointer is away. 0 = completely static while untouched. */
   idle?: number
+  /** Scramble the cells once when the texture loads. */
+  intro?: boolean
   /** Chromatic separation while the cells are displaced. */
   chroma?: number
   /** 0 = blocky cells, 1 = smoothly blended field. */
@@ -136,6 +138,7 @@ export function createFooterDistortion(
     softness: clamp(options.softness ?? 0, 0, 1),
     chroma: clamp(options.chroma ?? 0.45, 0, 2),
     idle: clamp(options.idle ?? 0.22, 0, 1),
+    intro: options.intro ?? true,
   }
 
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX)
@@ -456,9 +459,11 @@ export function createFooterDistortion(
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
       state.imageAspect = source.width / Math.max(1, source.height)
       layout()
-      if (!reduce) scramble()
+      if (!reduce && settings.intro) scramble()
       state.loaded = true
-      state.reveal = 0
+      // Without the intro the wordmark should rest as a still image until the
+      // pointer actually touches it — no continuous frame loop.
+      state.reveal = !reduce && settings.intro ? 0 : 1
       wake()
     },
     setTint(rgb: [number, number, number]): void {

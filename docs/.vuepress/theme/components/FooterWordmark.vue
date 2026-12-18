@@ -77,7 +77,8 @@ onMounted(async () => {
     radius: 0.21,
     strength: 0.26,
     relaxation: 0.955,
-    idle: 0.26,
+    idle: 0,
+    intro: false,
     chroma: 0,
   })
   if (!controller) return
