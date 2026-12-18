@@ -3169,6 +3169,11 @@ html[data-theme='dark'] .theme-toggle__light {
   overflow: hidden;
 }
 
+/* Keep the whole bottom band pure black in dark mode. */
+html[data-theme='dark'] .site-footer {
+  background: var(--bg);
+}
+
 .site-footer__inner {
   max-width: var(--page-max);
   margin-inline: auto;
