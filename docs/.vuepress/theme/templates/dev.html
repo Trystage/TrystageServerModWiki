@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ lang }}" data-theme="light">
+<html lang="{{ lang }}" data-theme="light" class="no-js">
   <head>
     <script>
       ;(() => {
         try {
           const root = document.documentElement
+          root.classList.remove('no-js')
           const stored = localStorage.getItem('tsw-theme')
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
           const theme =
@@ -31,20 +32,30 @@
         background-color: #000000;
         color-scheme: dark;
       }
+      /* Direct visit: the page starts hidden and fades in once it is ready
+         (the boot bar is the only thing visible while it loads). If scripts
+         are off, never leave the page hidden. */
+      html:not(.no-js) #app {
+        opacity: 0;
+        transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      html:not(.no-js).page-ready #app {
+        opacity: 1;
+      }
     </style>
   </head>
   <body>
-    <!-- Direct-visit transition sheet (same as templates/build.html): only
-         fade-out, no fade-in, on a directly opened page. -->
+    <!-- Direct-visit loading bar (same as templates/build.html): only the
+         bottom progress bar, the page underneath stays visible. -->
     <div
       id="page-boot"
       class="page-sheet is-active"
       aria-hidden="true"
-      style="position: fixed; inset: 0; z-index: 330; background: #627079; transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)"
+      style="position: fixed; inset: 0; z-index: 330; background: transparent; opacity: 1; transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)"
     >
       <span
         class="page-sheet__fill"
-        style="position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 6px; width: 0; background: #dbe9f4; transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1)"
+        style="position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 6px; width: 0; background: #627079; transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1)"
       ></span>
     </div>
     <noscript><style>#page-boot { display: none }</style></noscript>

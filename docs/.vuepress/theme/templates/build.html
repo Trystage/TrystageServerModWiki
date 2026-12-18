@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ lang }}" data-theme="light">
+<html lang="{{ lang }}" data-theme="light" class="no-js">
   <head>
     <script>
       ;(() => {
         try {
           const root = document.documentElement
+          root.classList.remove('no-js')
           const stored = localStorage.getItem('tsw-theme')
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
           const theme =
@@ -32,6 +33,16 @@
         background-color: #000000;
         color-scheme: dark;
       }
+      /* Direct visit: the page starts hidden and fades in once it is ready
+         (the boot bar is the only thing visible while it loads). If scripts
+         are off, never leave the page hidden. */
+      html:not(.no-js) #app {
+        opacity: 0;
+        transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      html:not(.no-js).page-ready #app {
+        opacity: 1;
+      }
     </style>
     <!--vuepress-ssr-head-->
     <!--vuepress-ssr-styles-->
@@ -39,19 +50,20 @@
     <!--vuepress-ssr-prefetch-->
   </head>
   <body>
-    <!-- Direct-visit transition sheet: painted with the very first frame, so a
-         directly opened page only has to fade it out (no fade-in). It covers
-         the page until the page-transition controller has preloaded the page
-         and waited 500 ms. Inline styles keep it complete before any CSS loads. -->
+    <!-- Direct-visit loading bar: painted with the very first frame, so a
+         directly opened page shows only the bottom progress bar while it is
+         preloaded. The page underneath stays visible; the bar is hidden after
+         the preload plus the 500 ms wait. Inline styles keep it complete
+         before any CSS loads. -->
     <div
       id="page-boot"
       class="page-sheet is-active"
       aria-hidden="true"
-      style="position: fixed; inset: 0; z-index: 330; background: #627079; transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)"
+      style="position: fixed; inset: 0; z-index: 330; background: transparent; opacity: 1; transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)"
     >
       <span
         class="page-sheet__fill"
-        style="position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 6px; width: 0; background: #dbe9f4; transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1)"
+        style="position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 6px; width: 0; background: #627079; transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1)"
       ></span>
     </div>
     <noscript><style>#page-boot { display: none }</style></noscript>

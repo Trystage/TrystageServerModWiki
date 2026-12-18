@@ -10,7 +10,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="page-progress" :class="{ 'is-active': pageTransition.active }" aria-hidden="true">
+  <div
+    class="page-progress"
+    :class="{ 'is-active': pageTransition.active, 'is-blurred': pageTransition.blurred }"
+    aria-hidden="true"
+  >
     <span class="page-progress__fill" :style="{ width: `${pageTransition.progress}%` }"></span>
   </div>
 </template>
