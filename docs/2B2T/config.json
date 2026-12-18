@@ -1,0 +1,46 @@
+{
+  "label": "2B2T 无政府服",
+  "shortLabel": "2B2T",
+  "code": "2B2T",
+  "description": "保留原版无政府玩法，同时加入自定义装备、简化配方与点券复制。新玩家也能快速武装，投入 PvP 与团队建设。",
+  "kicker": "服务器概览",
+  "order": 3,
+  "quickLinks": [
+    { "label": "新增与简化配方", "href": "/2B2T/Recipe.html" },
+    { "label": "特殊物品图鉴", "href": "/2B2T/items/" }
+  ],
+  "sidebar": [
+    {
+      "text": "开始阅读",
+      "en": "START",
+      "items": [
+        { "text": "2B2T 服务器 Wiki", "en": "Overview", "link": "/2B2T/" },
+        { "text": "新增与简化配方", "en": "Recipe", "link": "/2B2T/Recipe.html" }
+      ]
+    },
+    {
+      "text": "特殊物品",
+      "en": "ITEMS",
+      "items": [
+        { "text": "物品图鉴", "en": "Catalogue", "link": "/2B2T/items/", "badge": "10" },
+        {
+          "text": "自定义物品",
+          "en": "Entries",
+          "collapsible": true,
+          "items": [
+            { "text": "精炼钻石剑", "badge": "01", "link": "/2B2T/items/hardened-diamond-sword.html" },
+            { "text": "维京战斧", "badge": "02", "link": "/2B2T/items/viking-axe.html" },
+            { "text": "头顶尖尖帽", "badge": "03", "link": "/2B2T/items/sharp-helmet.html" },
+            { "text": "精炼钻石胸甲", "badge": "04", "link": "/2B2T/items/hardened-diamond-chestplate.html" },
+            { "text": "重型下界合金靴", "badge": "05", "link": "/2B2T/items/heavy-netherite-boots.html" },
+            { "text": "工人锹", "badge": "06", "link": "/2B2T/items/worker-shovel.html" },
+            { "text": "幸运镐", "badge": "07", "link": "/2B2T/items/lucky-pickaxe.html" },
+            { "text": "世界吞噬者", "badge": "08", "link": "/2B2T/items/world-devourer-pickaxe.html" },
+            { "text": "冶炼矿镐", "badge": "09", "link": "/2B2T/items/smelter-pickaxe.html" },
+            { "text": "火焰弹", "badge": "10", "link": "/2B2T/items/fire-charge.html" }
+          ]
+        }
+      ]
+    }
+  ]
+}

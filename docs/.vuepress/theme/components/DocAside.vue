@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouteLink, useRoute } from 'vuepress/client'
 import { wikiIndex } from '../data'
-import { SECTIONS, getSectionKey, isSamePath } from '../site'
+import { SECTIONS, SECTION_LIST, getSectionKey, isSamePath } from '../site'
 
 const props = defineProps<{
   headings: Array<{ id: string; text: string; level: number }>
@@ -63,7 +63,11 @@ function scrollToTop(): void {
         <p class="aside-label">本页目录 <span>/ CONTENTS</span></p>
         <p v-if="isHome" class="aside-empty">
           首页是站点总览，各服务器章节的完整目录可从左侧目录或
-          <RouteLink to="/Modding/">模组服务器</RouteLink>、<RouteLink to="/TSMP/">TSMP</RouteLink>、<RouteLink to="/2B2T/">2B2T</RouteLink> 进入。
+          <template v-for="(item, index) in SECTION_LIST" :key="item.key">
+            <template v-if="index > 0">、</template>
+            <RouteLink :to="item.href">{{ item.label }}</RouteLink>
+          </template>
+          进入。
         </p>
         <p v-else class="aside-empty">当前页面没有分节标题。</p>
       </div>

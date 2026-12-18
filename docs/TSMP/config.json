@@ -1,0 +1,16 @@
+{
+  "label": "TSMP 生存服",
+  "shortLabel": "TSMP",
+  "code": "TSMP",
+  "description": "由原 TrystageSMP 合并而来的生存服。查看可用功能、已删除功能与新增功能。",
+  "kicker": "服务器概览",
+  "order": 2,
+  "quickLinks": [{ "label": "服务器功能一览", "href": "/TSMP/" }],
+  "sidebar": [
+    {
+      "text": "TSMP 生存服",
+      "en": "TSMP",
+      "items": [{ "text": "服务器概览", "en": "Overview", "link": "/TSMP/" }]
+    }
+  ]
+}

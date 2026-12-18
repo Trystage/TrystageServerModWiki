@@ -5,6 +5,8 @@ node_modules/
 docs/.vuepress/dist/
 src/.vuepress/dist/
 
+resource/
+
 # VuePress 临时缓存
 docs/.vuepress/.cache/
 src/.vuepress/.cache/

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { RouteLink } from 'vuepress/client'
 import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import PageProgress from '../components/PageProgress.vue'
+import { SECTION_LIST } from '../site'
 </script>
 
 <template>
@@ -23,7 +25,9 @@ import PageProgress from '../components/PageProgress.vue'
         </p>
         <div class="notfound__actions">
           <RouteLink to="/" class="btn btn--solid">返回首页</RouteLink>
-          <RouteLink to="/2B2T/" class="btn btn--line">浏览 2B2T 文档</RouteLink>
+          <RouteLink v-if="SECTION_LIST[0]" :to="SECTION_LIST[0].href" class="btn btn--line">
+            浏览 {{ SECTION_LIST[0].label }} 文档
+          </RouteLink>
         </div>
       </div>
     </main>

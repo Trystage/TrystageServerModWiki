@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouteLink, usePageData, usePageFrontmatter, useRoute } from 'vuepress/client'
 import { wikiIndex } from '../data'
-import { SECTIONS, isSamePath } from '../site'
+import { SECTIONS, getSectionKey, isSamePath } from '../site'
 import { pad2 as pad, resolveImagePath } from '../utils'
 
 const route = useRoute()
@@ -10,7 +10,9 @@ const page = usePageData()
 const fm = usePageFrontmatter()
 
 const item = computed(() => wikiIndex.items.find((entry) => isSamePath(entry.path, route.path)))
-const section = SECTIONS['2b2t']
+const sectionKey = computed(() => getSectionKey(route.path))
+const section = computed(() => (sectionKey.value === 'home' ? null : SECTIONS[sectionKey.value]))
+const sectionHref = computed(() => section.value?.href ?? '/')
 
 const title = computed(() => item.value?.title || page.value.title || '')
 const description = computed(() => item.value?.description || String(fm.value.description || ''))
@@ -27,8 +29,8 @@ const step = computed(() => Math.max(1, recipe.value.length))
 
 const breadcrumbs = computed(() => [
   { label: '首页', to: '/' },
-  { label: '2B2T', to: '/2B2T/' },
-  { label: '特殊物品', to: '/2B2T/items/' },
+  { label: section.value?.shortLabel ?? section.value?.label ?? '文档', to: sectionHref.value },
+  { label: '特殊物品', to: `${sectionHref.value}items/` },
   { label: title.value },
 ])
 </script>
@@ -51,7 +53,7 @@ const breadcrumbs = computed(() => [
 
       <p class="eyebrow">
         <span class="eyebrow__mark" aria-hidden="true"></span>
-        <span>{{ section.code }}</span>
+        <span>{{ section?.code }}</span>
         <span class="slash">/</span>
         <span>{{ categoryEn }}</span>
       </p>

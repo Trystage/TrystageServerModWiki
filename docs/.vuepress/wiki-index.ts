@@ -1,14 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parse as parseYaml } from 'yaml'
-import {
-  SECTIONS,
-  SECTION_LIST,
-  flattenSidebarLinks,
-  getSectionKey,
-  getSidebarGroups,
-  isSamePath,
-} from './theme/site'
+import { scanSections } from './sections.server'
+import { buildSectionInfo } from './theme/section-config'
+import type { SectionInfo } from './theme/section-config'
 import type {
   DocEntry,
   IndexedHeading,
@@ -35,6 +30,21 @@ interface RawDoc {
   plain: string
   section: SectionKey
   isItem: boolean
+}
+
+interface SidebarEntry {
+  text: string
+  en?: string
+  link?: string
+  badge?: string
+  collapsible?: boolean
+  items?: SidebarEntry[]
+}
+
+interface SidebarGroupEntry {
+  text: string
+  en?: string
+  items: SidebarEntry[]
 }
 
 function parseFrontmatter(raw: string): ParsedFile {
@@ -170,47 +180,6 @@ function headingSearchText(fm: Record<string, unknown>, body: string, headings: 
     .trim()
 }
 
-function buildRawDoc(sourceDir: string, rel: string): RawDoc {
-  const raw = fs.readFileSync(path.join(sourceDir, rel), 'utf8')
-  const { fm, body } = parseFrontmatter(raw)
-  const routePath = toRoutePath(rel)
-
-  const bodyHeading = body.match(/^\s*#\s+(.+?)\s*#*\s*$/m)
-  const title = asString(fm.title) || (bodyHeading ? stripInlineMarkdown(bodyHeading[1]) : '') || rel
-  const headings = parseHeadings(body)
-  const plain = toPlainText(body)
-  const description = asString(fm.description) || plain.slice(0, 80)
-  const section = getSectionKey(routePath)
-
-  return {
-    rel,
-    routePath,
-    fm,
-    body,
-    title,
-    description,
-    headings,
-    plain,
-    section,
-    isItem: fm.pageKind === 'item',
-  }
-}
-
-function docOrder(section: SectionKey): Map<string, number> {
-  const order = new Map<string, number>()
-  if (section === 'home') {
-    order.set('/', 0)
-    return order
-  }
-  const info = SECTIONS[section]
-  const links = flattenSidebarLinks(getSidebarGroups(info.href))
-  let cursor = 0
-  for (const link of links) {
-    if (link.link) order.set(normalizeForMap(link.link), cursor++)
-  }
-  return order
-}
-
 function normalizeForMap(value: string): string {
   return value
     .replace(/\/index\.html$/, '/')
@@ -218,28 +187,63 @@ function normalizeForMap(value: string): string {
     .replace(/\/+$/, '') || '/'
 }
 
-function sortDocs(docs: RawDoc[]): RawDoc[] {
-  const sectionRank: Record<SectionKey, number> = { home: 0, modding: 1, tsmp: 2, '2b2t': 3 }
-  const maps = new Map<SectionKey, Map<string, number>>()
-  for (const section of ['home', 'modding', 'tsmp', '2b2t'] as SectionKey[]) {
-    maps.set(section, docOrder(section))
-  }
+/** Build the chapter list for the Node side from the folders and their configs. */
+function buildSections(sourceDir: string): SectionInfo[] {
+  const ordered = scanSections(sourceDir).sort(
+    (a, b) => (a.order ?? a.position) - (b.order ?? b.position) || a.folder.localeCompare(b.folder),
+  )
+  return ordered.map((entry, index) => buildSectionInfo({ ...entry, position: index + 1 }))
+}
 
-  return [...docs].sort((a, b) => {
-    if (a.section !== b.section) return sectionRank[a.section] - sectionRank[b.section]
-    const map = maps.get(a.section)!
-    const aKey = normalizeForMap(a.routePath)
-    const bKey = normalizeForMap(b.routePath)
-    const aOrder = map.get(aKey) ?? Number.MAX_SAFE_INTEGER
-    const bOrder = map.get(bKey) ?? Number.MAX_SAFE_INTEGER
-    if (aOrder !== bOrder) return aOrder - bOrder
-    return a.rel.localeCompare(b.rel)
-  })
+function sectionForPath(sections: SectionInfo[], routePath: string): SectionInfo | null {
+  for (const section of sections) {
+    if (routePath === section.href || routePath.startsWith(section.href)) return section
+  }
+  return null
+}
+
+function flattenLinks(groups: SidebarGroupEntry[]): SidebarEntry[] {
+  const links: SidebarEntry[] = []
+  const walk = (items: SidebarEntry[]) => {
+    for (const item of items) {
+      if (item.link) links.push(item)
+      if (item.items) walk(item.items)
+    }
+  }
+  for (const group of groups) walk(group.items)
+  return links
 }
 
 export function buildWikiIndex(sourceDir: string): WikiIndex {
+  const sections = buildSections(sourceDir)
+  const sectionsByKey = new Map(sections.map((section) => [section.key, section]))
+
   const files = collectMarkdownFiles(sourceDir).sort()
-  const rawDocs = files.map((rel) => buildRawDoc(sourceDir, rel))
+  const rawDocs: RawDoc[] = files.map((rel) => {
+    const raw = fs.readFileSync(path.join(sourceDir, rel), 'utf8')
+    const { fm, body } = parseFrontmatter(raw)
+    const routePath = toRoutePath(rel)
+
+    const bodyHeading = body.match(/^\s*#\s+(.+?)\s*#*\s*$/m)
+    const title = asString(fm.title) || (bodyHeading ? stripInlineMarkdown(bodyHeading[1]) : '') || rel
+    const headings = parseHeadings(body)
+    const plain = toPlainText(body)
+    const description = asString(fm.description) || plain.slice(0, 80)
+    const section = sectionForPath(sections, routePath)
+
+    return {
+      rel,
+      routePath,
+      fm,
+      body,
+      title,
+      description,
+      headings,
+      plain,
+      section: section ? section.key : 'home',
+      isItem: fm.pageKind === 'item',
+    }
+  })
 
   // Item numbers come from frontmatter `order`, falling back to title order.
   const itemCandidates = rawDocs
@@ -275,18 +279,42 @@ export function buildWikiIndex(sourceDir: string): WikiIndex {
     }
   })
 
-  const sortedDocs = sortDocs(rawDocs)
+  // Document order: home first, then chapters in configured order, then the
+  // order of links in each chapter's sidebar.
+  const sectionRank = new Map<SectionKey, number>([['home', 0]])
+  sections.forEach((section, index) => sectionRank.set(section.key, index + 1))
+
+  const docOrders = new Map<SectionKey, Map<string, number>>()
+  docOrders.set('home', new Map([['/', 0]]))
+  for (const section of sections) {
+    const order = new Map<string, number>()
+    let cursor = 0
+    for (const link of flattenLinks(section.sidebar as SidebarGroupEntry[])) {
+      if (link.link) order.set(normalizeForMap(link.link), cursor++)
+    }
+    docOrders.set(section.key, order)
+  }
+
+  const sortedDocs = [...rawDocs].sort((a, b) => {
+    const rankA = sectionRank.get(a.section) ?? Number.MAX_SAFE_INTEGER
+    const rankB = sectionRank.get(b.section) ?? Number.MAX_SAFE_INTEGER
+    if (rankA !== rankB) return rankA - rankB
+    const map = docOrders.get(a.section)
+    const aOrder = map?.get(normalizeForMap(a.routePath)) ?? Number.MAX_SAFE_INTEGER
+    const bOrder = map?.get(normalizeForMap(b.routePath)) ?? Number.MAX_SAFE_INTEGER
+    if (aOrder !== bOrder) return aOrder - bOrder
+    return a.rel.localeCompare(b.rel)
+  })
+
   const docsPerSection = new Map<SectionKey, number>()
 
   const entries: DocEntry[] = sortedDocs.map((doc) => {
     const next = (docsPerSection.get(doc.section) ?? 0) + 1
     docsPerSection.set(doc.section, next)
 
-    const info = doc.section === 'home' ? null : SECTIONS[doc.section]
+    const info = doc.section === 'home' ? null : (sectionsByKey.get(doc.section) ?? null)
     const docNo =
-      doc.section === 'home'
-        ? 'HOME'
-        : `${info!.code}-${String(next).padStart(2, '0')}`
+      doc.section === 'home' ? 'HOME' : `${info!.code}-${String(next).padStart(2, '0')}`
     const search = headingSearchText(doc.fm, doc.body, doc.headings)
     const bodyReading = toPlainText(doc.body)
 
@@ -306,19 +334,19 @@ export function buildWikiIndex(sourceDir: string): WikiIndex {
     }
   })
 
-  const sections: SectionSummary[] = SECTION_LIST.map((section) => ({
+  const sectionSummaries: SectionSummary[] = sections.map((section) => ({
     key: section.key,
     label: section.label,
     code: section.code,
     count: entries.filter((entry) => entry.section === section.key).length,
   }))
 
-  const documentCount = sections.reduce((total, section) => total + section.count, 0)
+  const documentCount = sectionSummaries.reduce((total, section) => total + section.count, 0)
 
   return {
     entries,
     items,
-    sections,
+    sections: sectionSummaries,
     documentCount,
     itemCount: items.length,
   }
@@ -326,5 +354,5 @@ export function buildWikiIndex(sourceDir: string): WikiIndex {
 
 // Kept for callers that want a cheap lookup without importing client helpers.
 export function findEntry(index: WikiIndex, path: string): DocEntry | undefined {
-  return index.entries.find((entry) => isSamePath(entry.path, path))
+  return index.entries.find((entry) => normalizeForMap(entry.path) === normalizeForMap(path))
 }

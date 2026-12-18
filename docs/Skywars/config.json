@@ -1,0 +1,28 @@
+{
+  "label": "空岛战争",
+  "shortLabel": "空岛战争",
+  "code": "SKYWARS",
+  "description": "空岛战争（SkyWars）。查看箱子中随机生成物品的内容与权重。",
+  "kicker": "小游戏",
+  "order": 5,
+  "quickLinks": [
+    { "label": "箱子内容", "href": "/Skywars/chest/" }
+  ],
+  "sidebar": [
+    {
+      "text": "空岛战争",
+      "en": "SKYWARS",
+      "items": [
+        { "text": "服务器概览", "en": "Overview", "link": "/Skywars/" },
+        {
+          "text": "箱子",
+          "collapsible": true,
+          "items": [
+            { "text": "箱子内容", "link": "/Skywars/chest/" },
+            { "text": "风险物品", "link": "/Skywars/chest/rare.html" }
+          ]
+        }
+      ]
+    }
+  ]
+}

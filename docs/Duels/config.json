@@ -1,0 +1,40 @@
+{
+  "label": "决斗游戏",
+  "shortLabel": "决斗游戏",
+  "code": "DUELS",
+  "description": "Hypixel 风格决斗游戏（Duels）。查看全部地图与可用套装，以及各套装装备与规则。",
+  "kicker": "小游戏",
+  "order": 6,
+  "quickLinks": [
+    { "label": "地图", "href": "/Duels/maps/" },
+    { "label": "套件", "href": "/Duels/kits/" },
+    { "label": "拆床决斗", "href": "/Duels/bedfight.html" }
+  ],
+  "sidebar": [
+    {
+      "text": "决斗游戏",
+      "en": "DUELS",
+      "items": [
+        { "text": "服务器概览", "en": "Overview", "link": "/Duels/" },
+        {
+          "text": "地图",
+          "collapsible": true,
+          "items": [
+            { "text": "地图列表", "link": "/Duels/maps/" },
+            { "text": "Flat 地图", "link": "/Duels/maps/flat.html", "badge": "15" },
+            { "text": "Shaped 地图", "link": "/Duels/maps/shaped.html", "badge": "07" },
+            { "text": "Sumo 地图", "link": "/Duels/maps/sumo.html", "badge": "07" }
+          ]
+        },
+        {
+          "text": "套装",
+          "collapsible": true,
+          "items": [
+            { "text": "套装列表", "link": "/Duels/kits/" },
+            { "text": "拆床决斗", "link": "/Duels/bedfight.html" }
+          ]
+        }
+      ]
+    }
+  ]
+}

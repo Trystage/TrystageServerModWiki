@@ -1,0 +1,23 @@
+{
+  "label": "模组服务器",
+  "shortLabel": "模组服",
+  "code": "MODDING",
+  "description": "工业、科技与机制调整。记录模组服务器中与原始模组不同的合成配方、世界生成与玩法更改。",
+  "kicker": "服务器概览",
+  "order": 1,
+  "quickLinks": [
+    { "label": "游戏机制更改", "href": "/Modding/Mechanics.html" },
+    { "label": "物品合成更改", "href": "/Modding/Recipe.html" }
+  ],
+  "sidebar": [
+    {
+      "text": "模组服务器",
+      "en": "MODDING",
+      "items": [
+        { "text": "服务器概览", "en": "Overview", "link": "/Modding/" },
+        { "text": "游戏机制更改", "en": "Mechanics", "link": "/Modding/Mechanics.html" },
+        { "text": "物品合成更改", "en": "Recipe", "link": "/Modding/Recipe.html" }
+      ]
+    }
+  ]
+}

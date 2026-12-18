@@ -1,0 +1,59 @@
+{
+  "label": "起床战争",
+  "shortLabel": "起床战争",
+  "code": "BEDWARS",
+  "description": "Hypixel 风格起床战争。查看各模式玩法、地图信息（建造高度、出生保护、队伍与资源点）以及商店与团队升级价格。",
+  "kicker": "小游戏",
+  "order": 4,
+  "quickLinks": [
+    { "label": "模式与玩法", "href": "/Bedwars/modes/" },
+    { "label": "地图", "href": "/Bedwars/maps/" },
+    { "label": "商店", "href": "/Bedwars/shop/" },
+    { "label": "升级", "href": "/Bedwars/upgrades/" }
+  ],
+  "sidebar": [
+    {
+      "text": "起床战争",
+      "en": "BEDWARS",
+      "items": [
+        { "text": "服务器概览", "en": "Overview", "link": "/Bedwars/" },
+        {
+          "text": "玩法",
+          "collapsible": true,
+          "items": [
+            { "text": "模式", "link": "/Bedwars/modes/" },
+            { "text": "游戏机制", "link": "/Bedwars/modes/mechanics.html" }
+          ]
+        },
+        {
+          "text": "地图",
+          "collapsible": true,
+          "items": [
+            { "text": "地图列表", "link": "/Bedwars/maps/" },
+            { "text": "经典模式", "link": "/Bedwars/maps/classic.html", "badge": "43" },
+            { "text": "双人模式", "link": "/Bedwars/maps/doubles.html", "badge": "06" },
+            { "text": "4v4v4v4 模式", "link": "/Bedwars/maps/4v4v4v4.html", "badge": "44" },
+            { "text": "疾速模式", "link": "/Bedwars/maps/rush.html", "badge": "09" },
+            { "text": "Trystage 原创地图", "link": "/Bedwars/maps/trystage.html", "badge": "01" }
+          ]
+        },
+        {
+          "text": "商店",
+          "collapsible": true,
+          "items": [
+            { "text": "商品列表", "link": "/Bedwars/shop/" },
+            { "text": "特殊物品", "link": "/Bedwars/shop/specials.html" }
+          ]
+        },
+        {
+          "text": "升级",
+          "collapsible": true,
+          "items": [
+            { "text": "团队升级", "link": "/Bedwars/upgrades/" },
+            { "text": "陷阱", "link": "/Bedwars/upgrades/traps.html" }
+          ]
+        }
+      ]
+    }
+  ]
+}

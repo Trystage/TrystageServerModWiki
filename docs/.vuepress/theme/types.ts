@@ -1,4 +1,4 @@
-﻿export type SectionKey = 'home' | 'modding' | 'tsmp' | '2b2t'
+export type SectionKey = 'home' | 'modding' | 'tsmp' | '2b2t' | (string & {})
 
 export interface RecipeIngredient {
   name: string
@@ -45,7 +45,7 @@ export interface DocEntry {
 }
 
 export interface SectionSummary {
-  key: Exclude<SectionKey, 'home'>
+  key: SectionKey
   label: string
   code: string
   count: number
