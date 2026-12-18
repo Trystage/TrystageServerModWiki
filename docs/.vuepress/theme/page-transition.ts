@@ -9,19 +9,19 @@ import { resolveRoute } from 'vuepress/client'
  *
  * - In-page navigation (link click / search / back & forward):
  *     the current page is blurred, its target route is preloaded (at least
- *     500 ms), then another 500 ms are waited after the preload finished,
+ *     200 ms), then another 200 ms are waited after the preload finished,
  *     then the blur is removed and the new page is revealed.
  * - Direct visit (first load):
  *     no fade-in / fade-out of a whole-screen sheet: just the bottom
- *     progress bar while the page is preloaded, then a 500 ms wait.
+ *     progress bar while the page is preloaded, then a 200 ms wait.
  */
 
 /** Duration of the blur fading in / out. */
 const BLUR_FADE_MS = 300
 /** The route preload is stretched to at least this long. */
-const MIN_PRELOAD_MS = 500
+const MIN_PRELOAD_MS = 200
 /** After the preload has finished, wait this long before revealing. */
-const WAIT_AFTER_PRELOAD_MS = 500
+const WAIT_AFTER_PRELOAD_MS = 200
 
 interface RouterLike {
   beforeEach(guard: (to: RouteLike, from: RouteLike) => unknown): void
@@ -188,7 +188,7 @@ function revealPage(): void {
 /**
  * Direct visit: the page starts hidden (`#app` at opacity 0, set by the page
  * template) with only the boot bar painted from the first frame. Preload the
- * page, wait 500 ms after the preload has finished, then fade the page in
+ * page, wait 200 ms after the preload has finished, then fade the page in
  * and hide the bar.
  *
  * Called from the layout's `onMounted`, i.e. once the app has actually
