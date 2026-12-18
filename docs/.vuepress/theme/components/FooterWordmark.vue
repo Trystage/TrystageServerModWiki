@@ -31,15 +31,13 @@ function drawTexture(): HTMLCanvasElement {
   ctx.font = `850 ${size}px ${family}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.lineJoin = 'round'
   const x = TEXTURE_W / 2
   const y = TEXTURE_H / 2 + size * 0.04
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.42)'
+  // Solid glyphs only — the shader applies one uniform tint, so there is no
+  // outline/border and the fill colour stays identical across every letter.
+  ctx.fillStyle = '#ffffff'
   ctx.fillText(WORD, x, y)
-  ctx.lineWidth = Math.max(3, size * 0.014)
-  ctx.strokeStyle = '#ffffff'
-  ctx.strokeText(WORD, x, y)
   return surface
 }
 
