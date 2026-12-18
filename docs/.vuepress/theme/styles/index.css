@@ -672,10 +672,34 @@ html[data-theme='dark'] .theme-toggle__light {
   padding-top: clamp(28px, 4vw, 52px);
   padding-bottom: clamp(56px, 8vw, 104px);
   background-image:
+    linear-gradient(
+      180deg,
+      rgba(241, 244, 248, 0.78) 0%,
+      rgba(241, 244, 248, 0.52) 38%,
+      rgba(241, 244, 248, 0.7) 74%,
+      var(--bg) 100%
+    ),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    url('/images/hero-catgirl.webp');
+  background-size: cover, 72px 72px, 72px 72px, cover;
+  background-position: center, top left, top left, center 22%;
+  background-repeat: no-repeat, repeat, repeat, no-repeat;
   border-bottom: 1px solid var(--line);
+}
+
+html[data-theme='dark'] .hero {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.38) 38%,
+      rgba(0, 0, 0, 0.62) 74%,
+      var(--bg) 100%
+    ),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    url('/images/hero-catgirl.webp');
 }
 
 .hero::after {
@@ -3791,6 +3815,42 @@ html[data-theme='dark'] .site-footer {
 /* ==========================================================================
    Transitions
    ========================================================================== */
+
+/* Page-jump transition sheet — a full-viewport layer in the reference
+   artwork's average colour (#8396a1) darkened by 25% (#627079), with the
+   progress bar docked to the bottom edge and filling from left to right.
+   The static boot sheet in the page templates uses the same values inline
+   so a direct visit paints it before any stylesheet arrives. */
+.page-progress,
+.page-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 330;
+  background: #627079;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+
+.page-progress.is-active,
+.page-sheet.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.page-progress__fill,
+.page-sheet__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  height: 6px;
+  width: 0;
+  background: #dbe9f4;
+  transition: width 0.28s var(--ease);
+}
+
 .overlay-enter-active,
 .overlay-leave-active {
   transition: opacity 0.18s var(--ease);

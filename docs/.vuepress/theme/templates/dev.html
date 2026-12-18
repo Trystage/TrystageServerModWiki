@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="light">
+  <head>
+    <script>
+      ;(() => {
+        try {
+          const root = document.documentElement
+          const stored = localStorage.getItem('tsw-theme')
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : prefersDark
+                ? 'dark'
+                : 'light'
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+        } catch (error) {
+          // Keep the light fallback already present in the markup.
+        }
+      })()
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      html {
+        background-color: #f1f4f8;
+        color-scheme: light;
+      }
+      html[data-theme='dark'] {
+        background-color: #000000;
+        color-scheme: dark;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Direct-visit transition sheet (same as templates/build.html): only
+         fade-out, no fade-in, on a directly opened page. -->
+    <div
+      id="page-boot"
+      class="page-sheet is-active"
+      aria-hidden="true"
+      style="position: fixed; inset: 0; z-index: 330; background: #627079; transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)"
+    >
+      <span
+        class="page-sheet__fill"
+        style="position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 6px; width: 0; background: #dbe9f4; transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1)"
+      ></span>
+    </div>
+    <noscript><style>#page-boot { display: none }</style></noscript>
+    <div id="app"></div>
+  </body>
+</html>

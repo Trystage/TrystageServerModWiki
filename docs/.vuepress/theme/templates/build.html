@@ -39,6 +39,22 @@
     <!--vuepress-ssr-prefetch-->
   </head>
   <body>
+    <!-- Direct-visit transition sheet: painted with the very first frame, so a
+         directly opened page only has to fade it out (no fade-in). It covers
+         the page until the page-transition controller has preloaded the page
+         and waited 500 ms. Inline styles keep it complete before any CSS loads. -->
+    <div
+      id="page-boot"
+      class="page-sheet is-active"
+      aria-hidden="true"
+      style="position: fixed; inset: 0; z-index: 330; background: #627079; transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)"
+    >
+      <span
+        class="page-sheet__fill"
+        style="position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 6px; width: 0; background: #dbe9f4; transition: width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1)"
+      ></span>
+    </div>
+    <noscript><style>#page-boot { display: none }</style></noscript>
     <div id="app"><!--vuepress-ssr-content--></div>
     <!--vuepress-ssr-scripts-->
   </body>

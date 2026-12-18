@@ -3,6 +3,7 @@ import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SearchModal from '../components/SearchModal.vue'
 import MobileDrawer from '../components/MobileDrawer.vue'
+import PageProgress from '../components/PageProgress.vue'
 </script>
 
 <template>
@@ -32,5 +33,6 @@ import MobileDrawer from '../components/MobileDrawer.vue'
     <SiteFooter />
     <SearchModal />
     <MobileDrawer />
+    <PageProgress />
   </div>
 </template>

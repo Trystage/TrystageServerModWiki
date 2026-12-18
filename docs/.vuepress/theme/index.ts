@@ -7,6 +7,7 @@ export function wikiTheme(): Theme {
   return {
     name: 'vuepress-theme-trystage',
     clientConfigFile: path.resolve(__dirname, 'client.ts'),
+    templateDev: path.resolve(__dirname, 'templates/dev.html'),
     templateBuild: path.resolve(__dirname, 'templates/build.html'),
   }
 }

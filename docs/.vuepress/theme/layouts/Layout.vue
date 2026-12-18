@@ -12,6 +12,7 @@ import HomePage from '../components/HomePage.vue'
 import SearchModal from '../components/SearchModal.vue'
 import MobileDrawer from '../components/MobileDrawer.vue'
 import ImageLightbox from '../components/ImageLightbox.vue'
+import PageProgress from '../components/PageProgress.vue'
 import { wikiIndex } from '../data'
 import { getSectionKey, isSamePath } from '../site'
 
@@ -146,5 +147,6 @@ watch(
     <SearchModal />
     <MobileDrawer />
     <ImageLightbox />
+    <PageProgress />
   </div>
 </template>

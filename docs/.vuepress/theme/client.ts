@@ -9,10 +9,12 @@ import RecipeCompare from './components/RecipeCompare.vue'
 import VanillaRecipes from './components/VanillaRecipes.vue'
 import ItemDirectory from './components/ItemDirectory.vue'
 import { initTheme } from './theme-mode'
+import { setupPageTransition } from './page-transition'
 
 export default defineClientConfig({
-  enhance({ app }) {
+  enhance({ app, router }) {
     initTheme()
+    setupPageTransition(router)
     app.component('RecipeCatalog', RecipeCatalog)
     app.component('RecipeCompare', RecipeCompare)
     app.component('VanillaRecipes', VanillaRecipes)
