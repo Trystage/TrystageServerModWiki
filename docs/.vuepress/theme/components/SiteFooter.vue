@@ -17,7 +17,7 @@ import { SECTION_LIST } from '../site'
             </span>
           </RouteLink>
           <p class="site-footer__tagline">
-            TrystageServer 服务器百科 — 模组服务器、TSMP 与 2B2T 的中文文档。
+            TrystageServer 服务器百科 — TSMP、2B2T 与小游戏的中文文档。
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-export type SectionKey = 'home' | 'modding' | 'tsmp' | '2b2t' | (string & {})
+export type SectionKey = 'home' | 'tsmp' | '2b2t' | (string & {})
 
 export interface RecipeIngredient {
   name: string

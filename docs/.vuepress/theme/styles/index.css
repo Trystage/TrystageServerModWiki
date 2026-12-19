@@ -2312,64 +2312,6 @@ html[data-theme='dark'] .theme-toggle__light {
 }
 
 /* ==========================================================================
-   Recipe comparison (Modding Recipe page)
-   ========================================================================== */
-.recipe-compare {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 14px 0 8px;
-}
-
-.recipe-compare__tile {
-  flex: 1 1 0;
-  min-width: 0;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.recipe-compare__label {
-  margin: 0;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--ink-2);
-}
-
-.recipe-compare__plate {
-  display: grid;
-  place-items: center;
-  padding: 14px;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.recipe-compare__plate img {
-  width: auto;
-  max-width: 100%;
-  max-height: 160px;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-}
-
-.recipe-compare--single .recipe-compare__tile {
-  max-width: 360px;
-}
-
-.recipe-compare__arrow {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
-  color: var(--accent-text);
-}
-
-/* ==========================================================================
    Item directory (2B2T items index)
    ========================================================================== */
 .item-directory {
@@ -3330,10 +3272,6 @@ html.is-page-loading .site {
     grid-template-columns: 1fr;
   }
 
-  .recipe-compare {
-    gap: 10px;
-  }
-
   .nav-toggle {
     display: inline-flex;
   }
@@ -3436,20 +3374,6 @@ html.is-page-loading .site {
 
   .search-result__meta {
     display: none;
-  }
-
-  .recipe-compare {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .recipe-compare__arrow {
-    text-align: center;
-    transform: rotate(90deg);
-  }
-
-  .recipe-compare--single .recipe-compare__tile {
-    max-width: none;
   }
 
   .wiki-choice__grid {
