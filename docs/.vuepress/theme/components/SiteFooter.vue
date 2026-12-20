@@ -10,7 +10,9 @@ import { SECTION_LIST } from '../site'
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <RouteLink to="/" class="footer-brand">
-            <span class="footer-brand__mark" aria-hidden="true">T.</span>
+            <span class="footer-brand__mark" aria-hidden="true">
+              <img src="https://assets.trystage.cn/T-icon-light.svg" alt="" />
+            </span>
             <span class="footer-brand__text">
               <span class="footer-brand__name">TRYSTAGESERVER</span>
               <span class="footer-brand__sub">SERVER WIKI / 百科</span>

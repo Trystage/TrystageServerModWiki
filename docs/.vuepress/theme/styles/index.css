@@ -444,9 +444,12 @@ mark {
   transform: rotate(-4deg);
 }
 
-.brand__mark svg {
+.brand__mark svg,
+.brand__mark img {
+  display: block;
   width: 26px;
   height: 26px;
+  object-fit: contain;
 }
 
 .brand__text {
@@ -2526,6 +2529,13 @@ html[data-theme='dark'] .site-footer {
   font-size: 0.9rem;
   font-weight: 850;
   letter-spacing: -0.02em;
+}
+
+.footer-brand__mark img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .footer-brand__text {

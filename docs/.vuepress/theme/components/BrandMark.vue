@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 defineProps<{
   small?: boolean
 }>()
@@ -7,9 +7,7 @@ defineProps<{
 <template>
   <a href="/" class="brand">
     <span class="brand__mark" aria-hidden="true">
-      <svg viewBox="0 0 28 28" focusable="false">
-        <path d="M6 7h16v4.2h-5.6V22h-4.8V11.2H6z" fill="currentColor" />
-      </svg>
+      <img src="https://assets.trystage.cn/T-icon-light.svg" alt="" />
     </span>
     <span class="brand__text">
       <span class="brand__name">TRYSTAGE</span>
