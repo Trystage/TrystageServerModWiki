@@ -62,7 +62,14 @@ export default defineUserConfig({
       'meta',
       { name: 'theme-color', content: '#000000', media: '(prefers-color-scheme: dark)' },
     ],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    [
+      'link',
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: 'https://assets.trystage.cn/T-icon-light.svg',
+      },
+    ],
   ],
 
   theme: wikiTheme(),
