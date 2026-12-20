@@ -1,0 +1,37 @@
+{
+  "label": "排位起床战争",
+  "shortLabel": "排位起床战争",
+  "code": "RANKED",
+  "description": "Trystage 排位起床战争（Ranked Bedwars）。通过 QQ 群机器人完成注册、排队、选人、提交战绩与计分，查看 ELO 计分规则、段位、段位门槛与全部指令。",
+  "kicker": "小游戏",
+  "order": 7,
+  "quickLinks": [
+    { "label": "玩法与规则", "href": "/RankedBedwars/rules/" },
+    { "label": "ELO 与段位", "href": "/RankedBedwars/elo/" },
+    { "label": "指令列表", "href": "/RankedBedwars/commands/" }
+  ],
+  "sidebar": [
+    {
+      "text": "排位起床战争",
+      "en": "RANKED",
+      "items": [
+        { "text": "服务器概览", "en": "Overview", "link": "/RankedBedwars/" },
+        {
+          "text": "玩法",
+          "collapsible": true,
+          "items": [
+            { "text": "规则与流程", "link": "/RankedBedwars/rules/" },
+            { "text": "ELO 与段位", "link": "/RankedBedwars/elo/" }
+          ]
+        },
+        {
+          "text": "参考",
+          "collapsible": true,
+          "items": [
+            { "text": "指令列表", "link": "/RankedBedwars/commands/" }
+          ]
+        }
+      ]
+    }
+  ]
+}
