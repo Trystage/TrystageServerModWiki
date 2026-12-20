@@ -6,8 +6,8 @@
   "kicker": "小游戏",
   "order": 7,
   "quickLinks": [
-    { "label": "玩法与规则", "href": "/RankedBedwars/rules/" },
-    { "label": "ELO 与段位", "href": "/RankedBedwars/elo/" },
+    { "label": "游戏规则", "href": "/RankedBedwars/game/" },
+    { "label": "ELO 与段位", "href": "/RankedBedwars/progress/" },
     { "label": "指令列表", "href": "/RankedBedwars/commands/" }
   ],
   "sidebar": [
@@ -15,22 +15,32 @@
       "text": "排位起床战争",
       "en": "RANKED",
       "items": [
-        { "text": "服务器概览", "en": "Overview", "link": "/RankedBedwars/" },
-        {
-          "text": "玩法",
-          "collapsible": true,
-          "items": [
-            { "text": "规则与流程", "link": "/RankedBedwars/rules/" },
-            { "text": "ELO 与段位", "link": "/RankedBedwars/elo/" }
-          ]
-        },
-        {
-          "text": "参考",
-          "collapsible": true,
-          "items": [
-            { "text": "指令列表", "link": "/RankedBedwars/commands/" }
-          ]
-        }
+        { "text": "服务器概览", "en": "Overview", "link": "/RankedBedwars/" }
+      ]
+    },
+    {
+      "text": "玩法",
+      "en": "GAME",
+      "items": [
+        { "text": "游戏规则", "link": "/RankedBedwars/game/" },
+        { "text": "玩法流程", "link": "/RankedBedwars/game/rules/" },
+        { "text": "排位地图", "link": "/RankedBedwars/game/maps/" }
+      ]
+    },
+    {
+      "text": "进度",
+      "en": "PROGRESS",
+      "items": [
+        { "text": "ELO 与段位", "link": "/RankedBedwars/progress/" }
+      ]
+    },
+    {
+      "text": "参考",
+      "en": "REFERENCE",
+      "items": [
+        { "text": "指令列表", "link": "/RankedBedwars/commands/" },
+        { "text": "指令参考", "link": "/RankedBedwars/commands/reference/" },
+        { "text": "常见问题", "link": "/RankedBedwars/faq/" }
       ]
     }
   ]
