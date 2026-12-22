@@ -8,7 +8,8 @@
   "quickLinks": [
     { "label": "服务器概览", "href": "/Rank/" },
     { "label": "赞助 Rank 特权", "href": "/Rank/perks.html" },
-    { "label": "视频创作者 Rank", "href": "/Rank/creator.html" }
+    { "label": "视频创作者 Rank", "href": "/Rank/creator.html" },
+    { "label": "排位指令列表", "href": "/Rank/ranked-commands.html" }
   ],
   "sidebar": [
     {
@@ -30,6 +31,14 @@
           "collapsible": true,
           "items": [
             { "text": "视频创作者 Rank", "link": "/Rank/creator.html" }
+          ]
+        },
+        {
+          "text": "参考",
+          "en": "REFERENCE",
+          "collapsible": true,
+          "items": [
+            { "text": "排位指令列表", "link": "/Rank/ranked-commands.html" }
           ]
         }
       ]
