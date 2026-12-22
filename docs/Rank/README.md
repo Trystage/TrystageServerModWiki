@@ -53,7 +53,7 @@ TrystageServer 设有 **BiliBili rank** 与 **YOUTUBE rank** 两种视频创作�
 
 ## 排位起床战争指令
 
-排位起床战争 QQ 群机器人的全部指令速查表见 [排位指令列表](./ranked-commands.html)，包括注册排队、对局内、查询、反馈举报与管理员指令。
+排位起床战争 QQ 群机器人的玩家指令速查表见 [排位指令列表](./ranked-commands.html)，包括注册排队、对局内、查询、反馈与举报。
 
 ## 本手册内容
 
