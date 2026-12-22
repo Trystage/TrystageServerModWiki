@@ -4,7 +4,7 @@ kicker: 服务器机制
 description: TrystageServer 的 Rank 系统，包括视频创作者 Rank（BiliBili / YouTube）的申请条件与玩家可见的管理组规范。
 ---
 
-**Rank** 是玩家在服务器内的身份与称谓。除了通过游玩获得的段位外，TrystageServer 还提供**视频创作者 Rank**，并为管理组（协管、建筑师组）制定了公开的行为规范。本目录收录玩家可以了解到的 Rank 信息。
+**Rank** 是玩家在服务器内的身份与称谓。TrystageServer 提供**视频创作者 Rank**，并为管理组（协管、建筑师组）制定了公开的行为规范。本目录收录玩家可以了解到的 Rank 信息。
 
 <!--
 ## 名俗称谓
