@@ -1,10 +1,10 @@
 ---
 title: 服务器 Rank
 kicker: 服务器机制
-description: TrystageServer 的 Rank 系统，包括视频创作者 Rank（BiliBili / YouTube）的申请条件与玩家可见的管理组规范。
+description: TrystageServer 的 Rank 系统，包括赞助 Rank（VIP、VIP+、MVP、MVP+、MVP++）与视频创作者 Rank（BiliBili / YouTube）。
 ---
 
-**Rank** 是玩家在服务器内的身份与称谓。TrystageServer 提供**赞助 Rank** 与**视频创作者 Rank**，并为管理组（协管、建筑师组）制定了公开的行为规范。本目录收录玩家可以了解到的 Rank 信息。
+**Rank** 是玩家在服务器内的身份与称谓。TrystageServer 提供**赞助 Rank** 与**视频创作者 Rank**。本目录收录玩家可以了解到的 Rank 信息。
 
 <!--
 ## 名俗称谓
@@ -51,10 +51,6 @@ TrystageServer 设有 **BiliBili rank** 与 **YOUTUBE rank** 两种视频创作�
 - 在国内平台账号上申请的为 **BiliBili rank**
 - 在国际平台账号上申请的为 **YOUTUBE rank**
 
-## 管理组
-
-管理组（协管、建筑师组）在服务器内与交流群里都使用管理账号与权限，因此对管理组有额外要求：减少与玩家的正面交互、规范且合理地使用权力、不得泄露服务器内部功能，并须先遵守玩家规则。详见 [管理组规范](./staff.html)。
-
 ## 本手册内容
 
 | 分组 | 页面 | 收录内容 |
@@ -62,6 +58,5 @@ TrystageServer 设有 **BiliBili rank** 与 **YOUTUBE rank** 两种视频创作�
 | 概览 | 本页 | 赞助 Rank 文字颜色与章节导航 |
 | 赞助 | [赞助 Rank 特权](./perks.html) | VIP / VIP+ / MVP / MVP+ / MVP++ 的特权列表与获得方式 |
 | 创作者 | [视频创作者 Rank](./creator.html) | 视频平台、直播平台与短视频平台的申请条件，以及申请方式 |
-| 管理组 | [管理组规范](./staff.html) | 管理组在服内与群内的行为规范、权限使用与配置要求 |
 
 > 申请条件以服务器当前配置为准，变更时会更新本页。
