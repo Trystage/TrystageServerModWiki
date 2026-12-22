@@ -51,10 +51,6 @@ TrystageServer 设有 **BiliBili rank** 与 **YOUTUBE rank** 两种视频创作�
 - 在国内平台账号上申请的为 **BiliBili rank**
 - 在国际平台账号上申请的为 **YOUTUBE rank**
 
-## 排位起床战争指令
-
-排位起床战争 QQ 群机器人的玩家指令速查表见 [排位指令列表](./ranked-commands.html)，包括注册排队、对局内、查询、反馈与举报。
-
 ## 本手册内容
 
 | 分组 | 页面 | 收录内容 |
@@ -62,6 +58,5 @@ TrystageServer 设有 **BiliBili rank** 与 **YOUTUBE rank** 两种视频创作�
 | 概览 | 本页 | 赞助 Rank 文字颜色与章节导航 |
 | 赞助 | [赞助 Rank 特权](./perks.html) | VIP / VIP+ / MVP / MVP+ / MVP++ 的特权列表与获得方式 |
 | 创作者 | [视频创作者 Rank](./creator.html) | 视频平台、直播平台与短视频平台的申请条件，以及申请方式 |
-| 参考 | [排位指令列表](./ranked-commands.html) | 排位起床战争 QQ 群机器人的全部指令速查表 |
 
 > 申请条件以服务器当前配置为准，变更时会更新本页。
