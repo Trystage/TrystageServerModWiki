@@ -433,14 +433,13 @@ mark {
   place-items: center;
   width: 40px;
   height: 40px;
-  background: var(--accent);
+  background: none;
   color: var(--accent-ink);
   transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .brand:hover .brand__mark {
-  background: var(--ink);
-  color: var(--bg);
+  background: none;
   transform: rotate(-4deg);
 }
 
