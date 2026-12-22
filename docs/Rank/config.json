@@ -1,0 +1,38 @@
+{
+  "label": "服务器 Rank",
+  "shortLabel": "Rank",
+  "code": "RANK",
+  "description": "TrystageServer 的 Rank 系统。查看名俗称谓、视频创作者 Rank（BiliBili / YouTube）的申请条件，以及管理组的权限使用与行为规范。",
+  "kicker": "服务器机制",
+  "order": 8,
+  "quickLinks": [
+    { "label": "名俗称谓", "href": "/Rank/" },
+    { "label": "视频创作者 Rank", "href": "/Rank/creator.html" },
+    { "label": "管理组规范", "href": "/Rank/staff.html" }
+  ],
+  "sidebar": [
+    {
+      "text": "服务器 Rank",
+      "en": "RANK",
+      "items": [
+        { "text": "名俗称谓", "en": "Overview", "link": "/Rank/" },
+        {
+          "text": "创作者",
+          "en": "CREATOR",
+          "collapsible": true,
+          "items": [
+            { "text": "视频创作者 Rank", "link": "/Rank/creator.html" }
+          ]
+        },
+        {
+          "text": "管理组",
+          "en": "STAFF",
+          "collapsible": true,
+          "items": [
+            { "text": "管理组规范", "link": "/Rank/staff.html" }
+          ]
+        }
+      ]
+    }
+  ]
+}
