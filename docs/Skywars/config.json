@@ -18,8 +18,7 @@
           "text": "箱子",
           "collapsible": true,
           "items": [
-            { "text": "箱子内容", "link": "/Skywars/chest/" },
-            { "text": "风险物品", "link": "/Skywars/chest/rare.html" }
+            { "text": "箱子内容", "link": "/Skywars/chest/" }
           ]
         }
       ]
